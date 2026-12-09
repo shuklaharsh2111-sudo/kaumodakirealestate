@@ -84,7 +84,7 @@ function LoginPage({ onLogin }) {
 
           <span className="form-label">WELCOME BACK</span>
 
-          <h2>Admin Login</h2>
+          <h2>User Login</h2>
 
           <p className="form-description">
             Enter your credentials to access your dashboard.
