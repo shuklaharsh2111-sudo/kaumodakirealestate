@@ -1,0 +1,51 @@
+
+:root {
+  --primary: #4b0808;
+  --primary-dark: #260303;
+  --primary-light: #641111;
+
+  --accent: #c49a36;
+  --accent-dark: #a77d25;
+  --accent-light: #e4c36e;
+
+  --background: #fbf9f4;
+  --surface: #ffffff;
+  --surface-soft: #f7f2e9;
+
+  --text: #35100f;
+  --text-light: #77716b;
+  --text-muted: #999087;
+
+  --border: #e9e1d5;
+  --success: #32845a;
+  --danger: #c03939;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
