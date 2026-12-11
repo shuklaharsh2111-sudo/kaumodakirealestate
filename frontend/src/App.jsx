@@ -258,7 +258,7 @@ function AppRoutes() {
 useEffect(() => {
   const checkLogin = async () => {
     try {
-      const response = await api.get("/auth/me");
+      const response = await api.get("/auth/login");
       setUser(response.data.user);
     } catch (error) {
       if (error.response?.status !== 401) {
