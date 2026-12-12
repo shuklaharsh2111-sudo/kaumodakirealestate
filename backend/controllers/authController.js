@@ -27,7 +27,7 @@ export const login = async (req, res) => {
       email: normalizedEmail
     }).select("+password");
 
-    if (!user || user.role !== "admin") {
+    if (!user) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password."

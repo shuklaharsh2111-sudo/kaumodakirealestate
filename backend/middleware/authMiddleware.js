@@ -3,7 +3,7 @@ import User from "../models/User.js";
 
 export const protect = async (req, res, next) => {
   try {
-    const token = req.cookies.token;
+    const token = req.cookies?.token;
 
     if (!token) {
       return res.status(401).json({
@@ -13,7 +13,6 @@ export const protect = async (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
     const user = await User.findById(decoded.id);
 
     if (!user || user.status !== "active") {
@@ -23,15 +22,14 @@ export const protect = async (req, res, next) => {
       });
     }
 
-    if (user.role !== "admin" || decoded.role !== "admin") {
-      return res.status(403).json({
+    if (user.role !== decoded.role) {
+      return res.status(401).json({
         success: false,
-        message: "Admin access required."
+        message: "Invalid session."
       });
     }
 
     req.user = user;
-
     next();
   } catch (error) {
     return res.status(401).json({
@@ -39,4 +37,17 @@ export const protect = async (req, res, next) => {
       message: "Session expired. Please login again."
     });
   }
+};
+
+export const authorizeRoles = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "You are not authorized to access this resource."
+      });
+    }
+
+    next();
+  };
 };
